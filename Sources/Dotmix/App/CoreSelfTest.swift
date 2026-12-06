@@ -367,7 +367,9 @@ enum CoreSelfTest {
         var none = mixer.snapshot
         none.volume = nil
         let fixed = PanelView.outputModel(none, output: Demo.display)
-        check(fixed.display == "FIXED" && !fixed.sliderEnabled, "an output with no volume of its own says FIXED and its slider is off")
+        check(fixed.display == "FULL" && !fixed.sliderEnabled, "an output with no volume of its own says FULL and its slider is off")
+        let words = [fixed.display, "MUTE", "0%", "100%", "200%"]
+        check(words.allSatisfy { DotFont.columns($0) <= RowView.displayColumns }, "every word a line's display can show fits on it")
 
         let row = PanelView.model(for: mixer.row(Demo.key("FaceTime"))!)
         check(row.note == "→ Headphones" && row.routeLit && row.display == "140%", "a line says where its app is sent")

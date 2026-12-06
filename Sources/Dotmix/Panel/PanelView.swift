@@ -190,7 +190,7 @@ final class PanelView: NSView {
         model.muted = snapshot.muted
         model.sliderEnabled = snapshot.volume != nil
         model.muteEnabled = snapshot.canMute
-        model.display = snapshot.muted ? "MUTE" : (snapshot.volume.map { "\(Int(($0 * 100).rounded()))%" } ?? "FIXED")
+        model.display = snapshot.muted ? "MUTE" : (snapshot.volume.map { "\(Int(($0 * 100).rounded()))%" } ?? "FULL")
         model.routeSymbol = "chevron.up.chevron.down"
         model.routeHelp = "Choose where the Mac plays"
         return model

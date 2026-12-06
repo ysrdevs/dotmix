@@ -45,6 +45,8 @@ final class RowView: NSView {
     let slider = DotSlider()
     private let picture = CALayer.plain()
     private let label = NSTextField(labelWithString: "")
+    /// How many dots wide the small display is: four characters.
+    static let displayColumns = 23
     private let display = DotDisplayLayer()
     let muteButton = RoundButton(symbol: "speaker.wave.2.fill", help: "Mute")
     let routeButton = RoundButton(symbol: "arrow.triangle.branch", help: "")
@@ -57,7 +59,7 @@ final class RowView: NSView {
         wantsLayer = true
         picture.contentsGravity = .resizeAspect
         layer?.addSublayer(picture)
-        display.columns = 23
+        display.columns = Self.displayColumns
         display.align = .right
         layer?.addSublayer(display)
         label.lineBreakMode = .byTruncatingTail
