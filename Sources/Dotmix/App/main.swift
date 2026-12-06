@@ -1,0 +1,10 @@
+import AppKit
+
+// The app has no Dock icon and no storyboard: everything is made in code.
+MainActor.assumeIsolated {
+    let application = NSApplication.shared
+    let delegate = AppDelegate()
+    application.delegate = delegate
+    application.setActivationPolicy(.accessory)
+    withExtendedLifetime(delegate) { application.run() }
+}
